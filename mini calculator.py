@@ -1,39 +1,36 @@
-print("mini hesap makinesi başladı")
+print("Mini calculator started")
 
 while True:
 
-    cıkıs = input("çıkmak istiyorsan ' q ' yaz, devam için Enter:")
-    if cıkıs == "q":
-         break
-    
-    sayı1 = int(input("1.sayı:"))
-    sayı2 = int(input("2.sayı:"))
+    exit_choice = input("Type 'q' to exit, press Enter to continue: ")
+    if exit_choice == "q":
+        break
 
+    number1 = int(input("1st number: "))
+    number2 = int(input("2nd number: "))
 
-    
-    islem = input("işlem seç ( + , - , * , / ) ")
+    operation = input("Choose operation (+, -, *, /): ")
 
+    if operation == "+":
+        result = number1 + number2
 
-    if islem == "+":
-         sonuc = sayı1 + sayı2
+    elif operation == "-":
+        result = number1 - number2
 
-    elif islem == "-":
-          sonuc = sayı1 - sayı2
+    elif operation == "*":
+        result = number1 * number2
 
-    elif islem == "*":
-          sonuc = sayı1 * sayı2
-
-    elif islem == "/":
-         if sayı2 == 0:
-             print("0'a bölünemez!")
-             continue
-         sonuc = sayı1 /sayı2
+    elif operation == "/":
+        if number2 == 0:
+            print("Cannot divide by zero!")
+            continue
+        result = number1 / number2
 
     else:
-         print("geçersiz işlem")
-         continue
-    
-    print(f"sonuç: {sayı1} {islem} {sayı2} = {sonuc}")
+        print("Invalid operation")
+        continue
+
+    print(f"Result: {number1} {operation} {number2} = {result}")
 
     
     
